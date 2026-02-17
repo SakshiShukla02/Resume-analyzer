@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1><b>Smart Resume Analyzer</b></h1>
+
+    <form method="POST" enctype="multipart/form-data" class="card">
+
+        <label>Upload Resume (PDF)</label>
+        <input type="file" name="resume" required>
+
+        <label>Paste Job Description</label>
+        <textarea name="job" rows="8" required></textarea>
+
+        <button type="submit" id="analyzeBtn">
+            <span id="btnText">Analyze Resume</span>
+            <span id="spinner" class="spinner"></span>
+        </button>
+
+    </form>
+
+
+    {% if match is not none %}
+    <div class="result card">
+
+        <h2 class="score">Match Score: {{ match }}%</h2>
+
+        <h3>✅ Matching Skills</h3>
+        <p>{{ common }}</p>
+
+        <h3 class="missing">❌ Missing Skills</h3>
+        <p class="missing">{{ missing }}</p>
+
+    </div>
+    {% endif %}
+
+</div>
+<script>
+    const form = document.querySelector("form");
+    const btnText = document.getElementById("btnText");
+    const spinner = document.getElementById("spinner");
+
+    form.addEventListener("submit", function () {
+        btnText.textContent = "Analyzing...";
+        spinner.style.display = "inline-block";
+    });
+</script>
+
+</body>
+</html>
